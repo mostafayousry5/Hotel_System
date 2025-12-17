@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
+:root {
+    --dark-color: #19283f;
+    --green-color: #33d1cc;
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --accent-color: #ffc107;
+    --light-color: #f8f9fa;
+    color-scheme: light dark;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Cairo', sans-serif;
+}
+.loader{
+        background: url(img/loader-bg.jpg) ;
+        background-size: auto;
+        background-position: center;
+
+}
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+.title {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    font-family: "Science Gothic", sans-serif;
+    animation: tload 4s ease;
+    
+}
+@keyframes tload {
+    from{background-image: linear-gradient(to right, var(--dark-color), var(--green-color), white);
+        background-clip:text ;
+        color: transparent;}
+    to{color: black; opacity: .8;}
+}
+
+.subtitle {
+    font-size: 1.25rem; /* 20px */
+    color: white;
+    margin-top: 1rem;
+    margin-bottom: 1.7rem;
+}
+.fs-3{
+    color: rgb(21, 21, 21);
+}
+
+/* ---------------------------------
+   دائرة التحميل المتقدمة (CSS Spinner)
+   --------------------------------- */
+.spinner-container {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.spinner {
+     width: 100%;
+    height: 100%;
+    border: 6px solid rgb(255, 255, 255); /* حلقة خفيفة في الخلفية */
+    border-top-color: var(--secondary-color); /* اللون الذي يتحرك */
+     border-radius: 50%;
+    animation: spin 1s linear infinite; /*دوران مستمر */ 
+    animation: spin 1s linear infinite,colorChange 3s linear infinite;
+    
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes colorChange {
+    0% {
+        border-top-color: var(--primary-color);
+    }
+    25% {
+        border-top-color: var(--accent-color);
+    }
+    50% {
+        border-top-color: var(--green-color);
+    }
+    75% {
+        border-top-color: #ff6b6b;
+    }
+    100% {
+        border-top-color: var(--primary-color);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease;
+    
+}
+/* تأثيرات الإخفاء والإظهار */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.navbar{
+        border-radius: 15px;
+        position: relative;
+        background-color: rgba(33, 37, 41, 0.95) !important;
+}
+
+.tsite{
+    
+    font-weight: 800;
+        background-image: linear-gradient(to right,rgba(0, 255, 255, 0.549),var(--dark-color),white);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    background: linear-gradient(45deg, #33d1cc, #0d6efd, #ffc107);
+    background-size: 300% 300%;
+    animation: gradientShift 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+.nav-link{
+    margin-right: 60px;
+    position: relative;
+    overflow: hidden;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+    transition:  .3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    color: rgb(247, 246, 246);
+    min-height: 100vh; 
+    text-align: center;
+    display: flex;
+    align-items: center;
+    animation: bgParallax 20s linear infinite alternate;
+}
+@keyframes bgParallax {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+
+/* .hero-section .container {
+    width: 100%;
+} */
+
+.hero-section h1 {
+    animation: fadeInUp 1.2s ease-out 0.5s both, pulse 3s ease-in-out infinite 2s;
+    
+}
+
+.hero-section p {
+    animation: fadeInUp 3s ease-out 0.8s both;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* تنسيق زر العودة للأعلى */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    transform: translateY(20px);
+  }
+  
+  #backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  #backToTop:hover {
+    background-color: #0056b3;
+    transform: translateY(-5px);
+  }
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+#services .shadow-sm:hover  {
+    transform: scale(1.2) rotate(10deg);
+    background: linear-gradient(45deg, var(--primary-color), #33d1cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: float 2s ease-in-out infinite;
+}
+
+.room-card {
+    transition: transform 0.3s ease;
+    border: 8rem;
+    box-shadow: 0 5px 15px rgba(89, 89, 89, 0.987);
+    margin-bottom: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.8s ease-out both;
+    animation-delay: calc(var(--card-index, 0) * 0.2s);
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.room-card .card-img-top {
+    height: 250px; /* ثبات ارتفاع الصورة */
+    object-fit: cover;
+}
+.room-card img {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-card:hover img {
+    transform: scale(1.1);
+}
+.room-card:hover{
+    scale: 1.1;
+    transition: ease 1s;
+}
+.fas:hover{
+    color: var(--accent-color);
+}
+
+
+.section-title {
+    position: relative;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+}
+
+.fa-star{
+    margin-right: 15px;
+}
+
+
+footer {
+    /* background-color: var(--dark-color); */
+    color: rgb(19, 19, 19);
+    padding: 60px 0 30px;
+}
+
+
+
+
+}

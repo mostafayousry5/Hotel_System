@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Hotel Booking System</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #0b1220;
+            --card: #ffffff;
+            --accent: #06b6d4;
+            --accent-2: #7c3aed;
+            --muted: #94a3b8;
+            --surface: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            --radius: 18px;
+            --glass: rgba(255, 255, 255, 0.04);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            background: radial-gradient(800px 400px at 10% 10%, rgba(7, 89, 115, 0.18), transparent),
+                        radial-gradient(600px 300px at 90% 90%, rgba(124, 58, 237, 0.08), transparent),
+                        var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+
+        /* Main card */
+        .card {
+            width: 100%;
+            max-width: 900px;
+            border-radius: calc(var(--radius) + 6px);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(6px);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Form panel */
+        .form-container {
+            padding: 40px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.006), rgba(255, 255, 255, 0.004));
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            color: #e6eef8;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .phone-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .prefix {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .password-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .password-toggle {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 10px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+            display: block;
+        }
+        .error {
+            color: #ff7b7b;
+            font-size: 12px;
+            min-height: 18px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+        .footer-note a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* Status message */
+        .status-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .status-message.success {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: block;
+        }
+        .status-message.error {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-header h3 {
+            margin: 0 0 8px 0;
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .form-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                max-width: 95%;
+            }
+            .form-container {
+                padding: 25px;
+            }
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card" role="main" aria-label="User Registration Form">
+        <section class="form-container">
+            <div class="form-header">
+                <h3>Create New Account</h3>
+                <p>Register now and start booking within minutes</p>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+
+            <form id="registrationForm" novalidate>
+                <div class="grid">
+                    <div>
+                        <label for="fullname">Full Name</label>
+                        <input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required>
+                        <div id="fullnameError" class="error" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                        <label for="email">Email Address</label>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" required>
+                        <div id="emailError" class="error" aria-live="polite"></div>
+                        <span class="hint">We'll send a confirmation email</span>
+                    </div>
+
+                    <div>
+                        <label for="nationalId">National ID (14 digits)</label>
+                        <input id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="14" 
+                        placeholder="Enter 14-digit ID" required>
+                        <div id="nationalIdError" class="error" aria-live="polite"></div>
+                        <span class="hint">Required for verification</span>
+                    </div>
+
+                    <div>
+                        <label for="phone">Phone Number (10 digits)</label>
+                        <div class="phone-row">
+                            <div class="prefix">+20</div>
+                            <input id="phone" name="phone" type="text" inputmode="numeric" maxlength="10" 
+                            placeholder="1XXXXXXXXX" required>
+                        </div>
+                        <div id="phoneError" class="error" aria-live="polite"></div>
+                        <span class="hint">Egyptian mobile number required</span>
+                    </div>
+
+                    <div>
+                        <label for="password">Password</label>
+                        <div class="password-row">
+                            <input id="password" name="password" type="password" minlength="8" 
+                                   placeholder="Minimum 8 characters" required>
+                            <button type="button" class="password-toggle" id="togglePassword" 
+                                    aria-label="Show password">👁</button>
+                        </div>
+                        <div id="passwordError" class="error" aria-live="polite"></div>
+                        <span class="hint">Use uppercase, lowercase, numbers & symbols</span>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input id="confirmPassword" name="confirmPassword" type="password" 
+                               placeholder="Re-enter your password" required>
+                        <div id="confirmPasswordError" class="error" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <div style="display: flex; gap: 10px; align-items: flex-start;">
+                        <input id="terms" name="terms" type="checkbox" required 
+                               style="margin-top: 3px;">
+                        <label for="terms" style="color: var(--muted); font-size: 13px; line-height: 1.4;">
+                            I agree to the <a href="#" style="color: var(--accent); text-decoration: none;">Terms & Conditions</a> 
+                            and <a href="#" style="color: var(--accent); text-decoration: none;">Privacy Policy</a>. 
+                            I confirm that all information provided is accurate.
+                        </label>
+                    </div>
+                    <div id="termsError" class="error" aria-live="polite"></div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn primary">Create Account</button>
+                    <button type="button" class="btn ghost" id="resetButton">Clear Form</button>
+                </div>
+
+                <p class="footer-note">
+                    Already have an account? <a href="#" id="loginLink">Sign In</a>
+                </p>
+            </form>
+        </section>
+    </main>
+<script>
+        // دالة إظهار الرسائل (زي ما التيم عاملها)
+        function showStatusMessage(message, type = 'error') {
+            const statusElement = document.getElementById('statusMessage');
+            statusElement.textContent = message;
+            statusElement.className = 'status-message ' + type;
+            statusElement.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusElement.style.display = 'none';
+                }, 4000);
+            }
+            statusElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideStatusMessage() {
+            document.getElementById('statusMessage').style.display = 'none';
+        }
+
+        // دالة فحص قوة الباسورد
+        function checkPasswordStrength(password) {
+            const checks = [
+                password.length >= 8,
+                /[A-Z]/.test(password),
+                /[a-z]/.test(password),
+                /[0-9]/.test(password),
+                /[^A-Za-z0-9]/.test(password)
+            ];
+            return {
+                score: checks.filter(Boolean).length,
+                isStrong: checks.filter(Boolean).length >= 4
+            };
+        }
+
+        // التأكد من رقم الموبايل المصري
+        function validateEgyptianPhone(phone) {
+            const digits = phone.replace(/[^0-9]/g, '');
+            return digits.length === 10 && /^1[0-9]{9}$/.test(digits);
+        }
+
+        // التأكد من الرقم القومي
+        function validateNationalId(id) {
+            const digits = id.replace(/[^0-9]/g, '');
+            return digits.length === 14; 
+        }
+
+        // إظهار/إخفاء الباسورد
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordField = document.getElementById('password');
+            const toggleBtn = this;
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordField.type = 'password';
+                toggleBtn.textContent = '👁';
+            }
+        });
+
+        // تعريف أماكن الأخطاء
+        const errorElements = {
+            fullnameError: document.getElementById('fullnameError'),
+            nationalIdError: document.getElementById('nationalIdError'),
+            emailError: document.getElementById('emailError'),
+            phoneError: document.getElementById('phoneError'),
+            passwordError: document.getElementById('passwordError'),
+            confirmPasswordError: document.getElementById('confirmPasswordError'),
+            termsError: document.getElementById('termsError')
+        };
+
+        function clearErrors() {
+            Object.values(errorElements).forEach(element => element.textContent = '');
+        }
+
+        // --- (هنا التغيير المهم: عملية الإرسال للسيرفر) ---
+        document.getElementById('registrationForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            clearErrors();
+            hideStatusMessage();
+            
+            let isValid = true;
+            
+            // تجميع البيانات
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const nationalId = document.getElementById('nationalId').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // التحقق من صحة البيانات (Validation)
+            if (!fullname || fullname.length < 3) {
+                errorElements.fullnameError.textContent = 'Full name must be at least 3 characters';
+                isValid = false;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorElements.emailError.textContent = 'Please enter a valid email address';
+                isValid = false;
+            }
+            if (!validateNationalId(nationalId)) {
+                errorElements.nationalIdError.textContent = 'Please enter a valid 14-digit National ID';
+                isValid = false;
+            }
+            if (!validateEgyptianPhone(phone)) {
+                errorElements.phoneError.textContent = 'Please enter a valid Egyptian mobile number';
+                isValid = false;
+            }
+            if (password.length < 8) {
+                errorElements.passwordError.textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            }
+            if (password !== confirmPassword) {
+                errorElements.confirmPasswordError.textContent = 'Passwords do not match';
+                isValid = false;
+            }
+            if (!terms) {
+                errorElements.termsError.textContent = 'You must agree to the terms and conditions';
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showStatusMessage('Please fix the errors in the form', 'error');
+                return;
+            }
+            
+            // 🚀 تجهيز البيانات للباك إند
+            // لاحظ: غيرنا fullName لـ name عشان تطابق ملف Java User.java
+            const userData = {
+                name: fullname,      
+                email: email,
+                nationalId: nationalId,
+                phone: phone, // هنبعت الرقم زي ما هو (أو ممكن تضيف '+20' + phone لو حابب)
+                password: password 
+            };
+            
+            // تغيير شكل الزرار أثناء التحميل
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Creating Account...';
+            submitBtn.disabled = true;
+            
+            try {
+                // الاتصال الحقيقي بالسيرفر
+                const response = await fetch('/api/users/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                
+                const result = await response.text();
+                
+                if (result.includes("Success")) {
+                    showStatusMessage('✅ Account created successfully! Redirecting...', 'success');
+                    document.getElementById('registrationForm').reset();
+                    
+                    // التوجيه لصفحة الدخول بعد ثانيتين
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    // لو فيه خطأ (مثلا الإيميل مستخدم قبل كده)
+                    showStatusMessage('❌ ' + result, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showStatusMessage('❌ Connection failed. Ensure server is running.', 'error');
+            } finally {
+                // ترجيع الزرار لشكله الطبيعي
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // زرار المسح
+        document.getElementById('resetButton').addEventListener('click', function() {
+            document.getElementById('registrationForm').reset();
+            clearErrors();
+            hideStatusMessage();
+        });
+        
+        // لينك الدخول
+        document.getElementById('loginLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'login.html';
+        });
+
+        // مسح رسائل الخطأ عند الكتابة
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => hideStatusMessage());
+        });
+    </script>
+ </body>
+</html>

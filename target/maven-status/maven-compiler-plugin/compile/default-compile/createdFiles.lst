@@ -1,0 +1,11 @@
+com/myapp/Reservation.class
+com/myapp/Room.class
+com/myapp/Application.class
+com/myapp/DataLoader.class
+com/myapp/RoomRepository.class
+com/myapp/UserRepository.class
+com/myapp/ReservationController.class
+com/myapp/UserController.class
+com/myapp/ReservationRepository.class
+com/myapp/RoomController.class
+com/myapp/User.class

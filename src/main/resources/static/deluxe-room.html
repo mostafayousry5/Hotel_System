@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🏨 AMGAK <span>Hotel</span></div>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="rooms.html">الغرف</a>
+            <a href="login.html">دخول</a>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h1><i class="fas fa-hotel"></i>AMGAK Hotels</h1>
+                <p>Complete your booking details below</p>
+            </div>
+            
+            <div class="booking-body">
+                <div class="room-info">
+                    <h4><i class="fas fa-bed"></i> Deluxe Room</h4>
+                    <p class="mb-2"><i class="fas fa-check-circle text-success"></i> Free Wi-Fi  |  Smart TV  |Coffee Maker</p>
+                    <p class="price mb-0"><i class="fas fa-tag"></i> $200 per night</p>
+                </div>
+                
+                <div id="bookingForm">
+                    <div class="mb-4">
+                        <label for="fullName" class="form-label">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="nationalId" class="form-label">
+                            <i class="fas fa-credit-card"></i> National ID
+                        </label>
+                        <input type="text" class="form-control" id="nationalId" placeholder="14-digit National ID" required maxlength="14">
+                        <small class="text-muted">Must be exactly 14 digits</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text" id="countryCode" style="background: #1e88e5; color: white; border: 2px solid #1e88e5; font-weight: 600;">+20</span>
+                            <input type="tel" class="form-control" id="phone" placeholder="10-digit number" required maxlength="10" style="border-left: none;">
+                        </div>
+                        <small class="text-muted">Egypt (+20) - Must be 10 digits</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="guests" class="form-label">
+                            <i class="fas fa-users"></i> Number of Guests
+                        </label>
+                        <select class="form-select" id="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="7">7 Guests</option>
+                            <option value="8">8 Guests</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="checkin" class="form-label">
+                            <i class="fas fa-calendar-check"></i> Check-in Date
+                        </label>
+                        <input type="date" class="form-control" id="checkin" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="checkout" class="form-label">
+                            <i class="fas fa-calendar-times"></i> Check-out Date
+                        </label>
+                        <input type="date" class="form-control" id="checkout" required>
+                    </div>
+                    
+                    <div id="priceSummary" class="price-summary">
+                        <h5><i class="fas fa-receipt"></i> Booking Summary</h5>
+                        <div class="summary-row">
+                            <span>Room Rate:</span>
+                            <span>$200 / night</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Number of Nights:</span>
+                            <span id="nightsCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Amount:</span>
+                            <span id="totalAmount">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-credit-card"></i> Payment Method
+                        </label>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="creditCard" value="credit-card">
+                                <label for="creditCard">
+                                    <i class="fas fa-credit-card"></i><br>
+                                    Credit Card
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="debitCard" value="debit-card">
+                                <label for="debitCard">
+                                    <i class="fas fa-money-check"></i><br>
+                                    Debit Card
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="cash" value="cash" checked>
+                                <label for="cash">
+                                    <i class="fas fa-money-bill-wave"></i><br>
+                                    Cash
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="paymentDetails" class="payment-details">
+                            <h6 class="mb-3"><i class="fas fa-credit-card"></i> Card Details</h6>
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">Card Number</label>
+                                <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cardName" class="form-label">Cardholder Name</label>
+                                <input type="text" class="form-control" id="cardName" placeholder="Name on card">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn-submit" id="submitBtn">
+                        <i class="fas fa-check-circle"></i> Confirm Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="successMessage" class="success-message">
+        <button class="toast-close" id="closeToast">&times;</button>
+        <h5><i class="fas fa-check-circle"></i> Booking Confirmed!</h5>
+        <p class="mb-0">Your reservation has been successfully submitted. We will contact you shortly with confirmation details.</p>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- غير الرقم ده في كل صفحة حسب نوع الغرفة ---
+var roomPricePerNight = 200; // مثلاً: 350 للإكزيكيوتيف، 280 للعائلية
+// --------------------------------------------------
+
+var today = new Date().toISOString().split('T')[0];
+document.getElementById('checkin').setAttribute('min', today);
+document.getElementById('checkout').setAttribute('min', today);
+
+function calculatePrice() {
+    var checkinValue = document.getElementById('checkin').value;
+    var checkoutValue = document.getElementById('checkout').value;
+    
+    if (checkinValue && checkoutValue) {
+        var checkin = new Date(checkinValue);
+        var checkout = new Date(checkoutValue);
+        
+        var minCheckout = new Date(checkin);
+        minCheckout.setDate(minCheckout.getDate() + 1);
+        document.getElementById('checkout').setAttribute('min', minCheckout.toISOString().split('T')[0]);
+        
+        if (checkout > checkin) {
+            var nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+            var total = nights * roomPricePerNight; // ✅ هنا بيستخدم المتغير
+            
+            document.getElementById('nightsCount').textContent = nights + (nights === 1 ? ' night' : ' nights');
+            document.getElementById('totalAmount').textContent = '$' + total;
+            document.getElementById('priceSummary').classList.add('show');
+        } else {
+            document.getElementById('priceSummary').classList.remove('show');
+        }
+    } else {
+        document.getElementById('priceSummary').classList.remove('show');
+    }
+}
+
+document.getElementById('checkin').addEventListener('change', calculatePrice);
+document.getElementById('checkout').addEventListener('change', calculatePrice);
+
+// === باقي الكود زي ما هو (بدون تغيير) ===
+
+document.getElementById('nationalId').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9]/g, '').substring(0, 14);
+});
+
+document.getElementById('phone').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+});
+
+var paymentRadios = document.querySelectorAll('input[name="payment"]');
+var paymentDetails = document.getElementById('paymentDetails');
+
+paymentRadios.forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        if (this.value === 'credit-card' || this.value === 'debit-card') {
+            paymentDetails.classList.add('active');
+            document.getElementById('cardNumber').required = true;
+            document.getElementById('expiryDate').required = true;
+            document.getElementById('cvv').required = true;
+            document.getElementById('cardName').required = true;
+        } else {
+            paymentDetails.classList.remove('active');
+            document.getElementById('cardNumber').required = false;
+            document.getElementById('expiryDate').required = false;
+            document.getElementById('cvv').required = false;
+            document.getElementById('cardName').required = false;
+        }
+    });
+});
+
+document.getElementById('cardNumber').addEventListener('input', function(e) {
+    var value = this.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+    var formattedValue = value.match(/.{1,4}/g);
+    if (formattedValue) {
+        this.value = formattedValue.join(' ').substring(0, 19);
+    } else {
+        this.value = value;
+    }
+});
+
+document.getElementById('expiryDate').addEventListener('input', function(e) {
+    var value = this.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    }
+    this.value = value;
+});
+
+document.getElementById('cvv').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9]/g, '').substring(0, 3);
+});
+
+document.getElementById('closeToast').addEventListener('click', function() {
+    document.getElementById('successMessage').classList.remove('show');
+});
+
+document.getElementById('submitBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    var nationalId = document.getElementById('nationalId').value;
+    if (nationalId.length !== 14) {
+        alert('National ID must be exactly 14 digits!');
+        return;
+    }
+    
+    var phone = document.getElementById('phone').value;
+    if (phone.length !== 10) {
+        alert('Phone number must be exactly 10 digits!');
+        return;
+    }
+    
+    var checkin = new Date(document.getElementById('checkin').value);
+    var checkout = new Date(document.getElementById('checkout').value);
+    
+    if (checkout <= checkin) {
+        alert('Check-out date must be after check-in date!');
+        return;
+    }
+    
+    var nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+    var totalPrice = nights * roomPricePerNight; // ✅ استخدم نفس المتغير هنا
+    
+    var formData = {
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        nationalId: nationalId,
+        phone: '+20' + phone,
+        guests: document.getElementById('guests').value,
+        checkin: document.getElementById('checkin').value,
+        checkout: document.getElementById('checkout').value,
+        nights: nights,
+        totalPrice: totalPrice,
+        payment: document.querySelector('input[name="payment"]:checked').value
+    };
+    
+    if (formData.payment === 'credit-card' || formData.payment === 'debit-card') {
+        formData.cardNumber = document.getElementById('cardNumber').value;
+        formData.expiryDate = document.getElementById('expiryDate').value;
+        formData.cvv = document.getElementById('cvv').value;
+        formData.cardName = document.getElementById('cardName').value;
+    }
+    
+    console.log('Booking Data:', formData);
+    
+    var successMessage = document.getElementById('successMessage');
+    successMessage.classList.add('show');
+    
+    setTimeout(function() {
+        successMessage.classList.remove('show');
+    }, 5000);
+});
+    </script>
+</body>
+</html>

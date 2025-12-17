@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - AMGAK Hotel</title>
+    <style>
+        body { background: #f4f7f6; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        h2 { color: #e67e22; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #ddd; text-align: right; }
+        th { background: #2c3e50; color: white; }
+        tr:hover { background: #f9f9f9; }
+
+        /* تلوين البيانات */
+        td { color: #1a237e; font-weight: 500; }
+
+        .refresh-btn { 
+            background: #27ae60; color: white; border: none; padding: 10px 20px; 
+            cursor: pointer; float: left; border-radius: 6px; font-weight: bold;
+        }
+        .refresh-btn:hover { background: #219150; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 لوحة قيادة المدير</h1>
+        <button onclick="loadData()" class="refresh-btn">تحديث البيانات 🔄</button>
+        <div style="clear:both"></div>
+
+        <h2>🏨 سجل الحجوزات</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم الحجز</th>
+                    <th>اسم العميل</th>
+                    <th>رقم الغرفة</th>
+                    <th>تاريخ الوصول</th>
+                    <th>تاريخ المغادرة</th>
+                </tr>
+            </thead>
+            <tbody id="resTable">
+                <tr><td colspan="5" style="text-align:center">جاري التحميل...</td></tr>
+            </tbody>
+        </table>
+
+        <h2>👥 المستخدمين المسجلين</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>رقم الهاتف</th>
+                    <th>الرقم القومي</th>
+                </tr>
+            </thead>
+            <tbody id="userTable">
+                <tr><td colspan="4" style="text-align:center">جاري التحميل...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                // 1. جلب الحجوزات
+                const resResponse = await fetch('/api/reservations/all');
+                if (!resResponse.ok) throw new Error("Failed to fetch reservations");
+                const reservations = await resResponse.json();
+
+                const resTable = document.getElementById('resTable');
+                if (reservations.length === 0) {
+                    resTable.innerHTML = '<tr><td colspan="5" style="text-align:center">لا توجد حجوزات حتى الآن</td></tr>';
+                } else {
+                    resTable.innerHTML = reservations.map(r => `
+                        <tr>
+                            <td>#${r.id}</td>
+                            <td>${r.guestName}</td>
+                            <td>${r.roomNumber}</td>
+                            <td>${r.checkInDate}</td>
+                            <td>${r.checkOutDate}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                // 2. جلب المستخدمين
+                const userResponse = await fetch('/api/users/all');
+                if (!userResponse.ok) throw new Error("Failed to fetch users");
+                const users = await userResponse.json();
+
+                const userTable = document.getElementById('userTable');
+                if (users.length === 0) {
+                    userTable.innerHTML = '<tr><td colspan="4" style="text-align:center">لا يوجد مستخدمين مسجلين</td></tr>';
+                } else {
+                    userTable.innerHTML = users.map(u => `
+                        <tr>
+                            <td>${u.name}</td>
+                            <td>${u.email}</td>
+                            <td>${u.phone || '-'}</td>
+                            <td>${u.nationalId || '-'}</td>
+                        </tr>
+                    `).join('');
+                }
+
+            } catch (error) {
+                console.error("Error:", error);
+                // رسالة خطأ تظهر في الجدول لو حصلت مشكلة
+                document.getElementById('resTable').innerHTML = '<tr><td colspan="5" style="color:red;text-align:center">خطأ في الاتصال بالسيرفر</td></tr>';
+                document.getElementById('userTable').innerHTML = '<tr><td colspan="4" style="color:red;text-align:center">خطأ في الاتصال بالسيرفر</td></tr>';
+            }
+        }
+
+        // تشغيل الدالة تلقائياً عند فتح الصفحة
+        loadData();
+    </script>
+</body>
+</html>
